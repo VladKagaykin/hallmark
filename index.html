@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVCD hallmark</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 1100px;
+            width: 100%;
+        }
+        .prompt-line {
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 10px;
+            color: #aaa;
+        }
+        .user {
+            color: #fff;
+        }
+        .cursor-blink {
+            display: inline-block;
+            width: 0.6em;
+            height: 1.1em;
+            background: #fff;
+            animation: blink 0.7s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .greeting-wrapper {
+            margin-bottom: 25px;
+        }
+        #greeting {
+            font-size: 4.5em;
+            font-weight: normal;
+            letter-spacing: 2px;
+            color: #fff;
+            line-height: 1.2;
+            min-height: 1.2em;
+        }
+        .section {
+            margin-bottom: 35px;
+            padding: 8px 0;
+            border-top: 1px solid #222;
+            padding-top: 20px;
+        }
+        .section h2 {
+            font-size: 2.2em;
+            font-weight: normal;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: stretch;
+        }
+        .flex-row .text {
+            flex: 2;
+            min-width: 280px;
+            font-size: 1.6em;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .flex-row .text p {
+            margin-bottom: 8px;
+        }
+        .flex-row .text p:last-child {
+            margin-bottom: 0;
+        }
+        .flex-row .media {
+            flex: 0.75 1 0;
+            min-width: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+        }
+        .media-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-height: 60px;
+            overflow: hidden;
+        }
+        .media-item img {
+            max-width: 75%;
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid #333;
+            background: #0a0a0a;
+            display: block;
+            margin: 0 auto;
+        }
+        .media-item video {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid #333;
+            background: #0a0a0a;
+            display: block;
+            margin: 0 auto;
+        }
+        .media-item .caption {
+            margin-top: 3px;
+            font-size: 0.7em;
+            color: #aaa;
+            text-align: center;
+        }
+        a {
+            color: #fff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: 0.2s;
+        }
+        a:hover {
+            color: #ccc;
+        }
+        .download-link {
+            font-weight: bold;
+        }
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .social-buttons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #000;
+            color: #fff;
+            border: 2px solid #fff;
+            transition: 0.25s;
+            text-decoration: none;
+        }
+        .social-buttons a:hover {
+            background: #1a1a1a;
+            border-color: #aaa;
+            transform: scale(1.05);
+        }
+        .typewriter {
+            display: inline-block;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .typewriter .cursor-type {
+            display: inline-block;
+            color: #fff;
+            font-weight: normal;
+            animation: blink 0.7s step-end infinite;
+            margin-left: 2px;
+        }
+        .text-content {
+            position: relative;
+            width: 100%;
+        }
+        .text-content p {
+            margin: 0;
+        }
+        .media-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            justify-content: center;
+        }
+        .media-wrapper .media-item {
+            flex: 1;
+            min-height: 60px;
+        }
+        @media (max-width: 700px) {
+            #greeting { font-size: 2.8em; }
+            .section h2 { font-size: 1.8em; }
+            .flex-row .text { font-size: 1.2em; }
+            .flex-row .media {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                flex: 1 1 100%;
+            }
+            .media-item {
+                flex: 0 0 45%;
+                min-height: 100px;
+            }
+            .media-item img,
+            .media-item video {
+                max-width: 85%;
+            }
+            .social-buttons a { width: 60px; height: 60px; font-size: 2em; }
+            .media-wrapper {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .media-wrapper .media-item {
+                flex: 0 0 45%;
+                min-height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="prompt-line">
+            <span class="user">avcd58@AVCD:~$ </span>
+            <span class="cursor-blink"></span>
+        </div>
+        <div class="greeting-wrapper" id="greetingWrapper">
+            <h1 id="greeting" class="typewriter" data-original="Добрый день"></h1>
+        </div>
+
+        <div class="section" id="about">
+            <h2 class="typewriter" data-original="Обо мне / About me"></h2>
+            <div class="flex-row">
+                <div class="text">
+                    <div class="text-content" id="aboutText">
+                        <p class="typewriter" data-original='Добрый день, я Кагайкин Владислав, мне 16 лет и я могу сделать для вас сайт (небольшой сервис на php или просто html страница), c++ приложение или telegram бота, на данный момент я очень сильно хочу накопить на новый ноутбук и жёсткий диск.<br>Good day, I am Vladislav Kagaykin, I am 16 years old and I can make a website (a small service on php or just a html page), a c++ application or a telegram bot, at the moment I really want to save up for a new laptop and a hard drive.'></p>
+                    </div>
+                </div>
+                <div class="media">
+                    <div class="media-wrapper" id="aboutMedia">
+                        <div class="media-item">
+                            <img src="data/me.jpg" alt="я">
+                            <span class="caption">я, me</span>
+                        </div>
+                        <div class="media-item">
+                            <img src="data/ronson.jpg" alt="кот">
+                            <span class="caption">мой кот, my cat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="projects">
+            <h2 class="typewriter" data-original="Мои проекты / My projects"></h2>
+            <div class="flex-row">
+                <div class="media">
+                    <div class="media-wrapper" id="projectsMedia">
+                        <div class="media-item">
+                            <video muted loop playsinline preload="auto" src="data/avoengine_zhs/portals.mp4"></video>
+                        </div>
+                        <div class="media-item">
+                            <video muted loop playsinline preload="auto" src="data/avoengine_zhs/warp_static.mp4"></video>
+                        </div>
+                        <div class="media-item">
+                            <video muted loop playsinline preload="auto" src="data/avoengine_zhs/warp_dynamic.mp4"></video>
+                        </div>
+                    </div>
+                </div>
+                <div class="text">
+                    <div class="text-content" id="projectsText">
+                        <p class="typewriter" data-original='На данный момент могу представить один из своих проектов: avoengine, движок для изучения неевклидовой геометрии сделанный на c++ и opengl (на момент создания презентации), на данный момент движок переписывается на язык rust и пишется свой графический API с использованием naga, движок с полностью открытым исходным кодом (c++ версия в ветке "opengl"): <a href="https://github.com/VladKagaykin/avoengine/" target="_blank">github.com/VladKagaykin/avoengine/</a>  <a href="https://github.com/VladKagaykin/avoengine_game_example/" target="_blank">github.com/VladKagaykin/avoengine_game_example/</a><br>At the moment I can present one of my projects: avoengine, an engine for studying non-Euclidean geometry made in c++ and opengl (at the time of the presentation), currently the engine is being rewritten in rust and its own graphics API is being written using naga, the engine is fully open source (c++ version in the "opengl" branch): <a href="https://github.com/VladKagaykin/avoengine/" target="_blank">github.com/VladKagaykin/avoengine/</a>  <a href="https://github.com/VladKagaykin/avoengine_game_example/" target="_blank">github.com/VladKagaykin/avoengine_game_example/</a>'></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="contact">
+            <h2 class="typewriter" data-original="Связаться со мной / Contact me"></h2>
+            <div class="social-buttons">
+                <a href="https://vk.ru/av0ckad0" target="_blank" aria-label="ВКонтакте">
+                    <i class="fab fa-vk"></i>
+                </a>
+                <a href="https://t.me/avockad0" target="_blank" aria-label="Telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- НАСТРОЙКИ ----------
+            const TYPING_SPEED = 25;
+            const DELAY_BETWEEN_ELEMENTS = 150;
+
+            // ---------- ПЕЧАТЬ ТЕКСТА ----------
+            function getPlainText(html) {
+                const div = document.createElement('div');
+                div.innerHTML = html;
+                const brs = div.querySelectorAll('br');
+                brs.forEach(br => br.replaceWith('\n'));
+                return div.textContent;
+            }
+
+            function typeElement(element, speed) {
+                return new Promise((resolve) => {
+                    const original = element.dataset.original;
+                    if (!original) {
+                        resolve();
+                        return;
+                    }
+                    const plain = getPlainText(original);
+                    let displayed = '';
+                    let index = 0;
+                    element.innerHTML = '';
+
+                    function typeChar() {
+                        if (index < plain.length) {
+                            displayed += plain.charAt(index);
+                            element.innerHTML = displayed + '<span class="cursor-type">█</span>';
+                            index++;
+                            setTimeout(typeChar, speed);
+                        } else {
+                            element.innerHTML = original;
+                            const cursor = element.querySelector('.cursor-type');
+                            if (cursor) cursor.remove();
+                            resolve();
+                        }
+                    }
+                    typeChar();
+                });
+            }
+
+            async function typeContainer(container) {
+                const items = container.querySelectorAll('.typewriter');
+                for (let i = 0; i < items.length; i++) {
+                    await typeElement(items[i], TYPING_SPEED);
+                    if (i < items.length - 1) {
+                        await new Promise(r => setTimeout(r, DELAY_BETWEEN_ELEMENTS));
+                    }
+                }
+            }
+
+            function resetContainer(container) {
+                const items = container.querySelectorAll('.typewriter');
+                items.forEach(el => {
+                    el.innerHTML = '';
+                });
+            }
+
+            // ---------- ЗАПУСК ВИДЕО (надёжный) ----------
+            function startAllVideos() {
+                const videos = document.querySelectorAll('video');
+                videos.forEach(video => {
+                    // Попытка запустить
+                    const playPromise = video.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(() => {
+                            // Если не получилось — ничего страшного, пользователь кликнет
+                        });
+                    }
+                });
+            }
+
+            // Обработчик клика по документу — запускает видео (обход политики автозапуска)
+            document.addEventListener('click', startAllVideos, { once: false });
+
+            // Также при возвращении на вкладку
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    startAllVideos();
+                }
+            });
+
+            // ---------- ПАРАЛЛЕЛЬНАЯ АНИМАЦИЯ ----------
+            async function startParallelAnimation() {
+                const containers = [
+                    document.getElementById('greetingWrapper'),
+                    document.getElementById('about'),
+                    document.getElementById('projects'),
+                    document.getElementById('contact')
+                ].filter(c => c !== null);
+
+                containers.forEach(c => resetContainer(c));
+
+                const promises = containers.map(c => typeContainer(c));
+                await Promise.all(promises);
+
+                containers.forEach(c => c.classList.add('animated'));
+
+                // Запускаем видео при загрузке
+                // Сначала дадим им время загрузиться, затем попробуем запустить
+                setTimeout(startAllVideos, 500);
+            }
+
+            // ---------- СТАРТ ----------
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', startParallelAnimation);
+            } else {
+                startParallelAnimation();
+            }
+
+            // Дополнительно: если видео не загрузились, повторяем попытку каждые 2 секунды (только первые 10 раз)
+            let attempts = 0;
+            const intervalId = setInterval(() => {
+                startAllVideos();
+                attempts++;
+                if (attempts > 10) clearInterval(intervalId);
+            }, 2000);
+        })();
+    </script>
+</body>
+</html>
